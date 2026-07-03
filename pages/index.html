@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevZaeem - Expert Flutter mobile app development and web development services. We build scalable iOS, Android, and web applications.">
+  <meta name="keywords" content="Flutter development, mobile app development, web development, iOS, Android, DevZaeem">
+  <meta name="author" content="DevZaeem">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DevZaeem - Flutter & Web Development Experts">
+  <meta property="og:description" content="We build Flutter apps and websites that scale">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="DevZaeem - Flutter & Web Development Experts">
+
+  <title>DevZaeem - Flutter & Web Development Experts</title>
+
+  <!-- Preload critical resources -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/pages/navbar.css">
+  <link rel="stylesheet" href="../css/pages/footer.css">
+  <link rel="stylesheet" href="../css/pages/home.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar" role="banner">
+    <nav class="container" role="navigation" aria-label="Main navigation">
+      <div class="navbar-container flex items-center justify-between">
+        <!-- Logo -->
+        <a href="index.html" class="navbar-logo" aria-label="DevZaeem home">
+          <span class="logo-text text-gradient">DevZaeem</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <ul class="navbar-nav flex items-center gap-8">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- CTA Button -->
+        <a href="lets-build.html" class="btn btn-primary navbar-cta">Let's Build</a>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <nav class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="about.html" class="mobile-nav-link">About</a></li>
+        <li><a href="services.html" class="mobile-nav-link">Services</a></li>
+        <li><a href="projects.html" class="mobile-nav-link">Projects</a></li>
+        <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+        <li><a href="lets-build.html" class="btn btn-primary btn-lg">Let's Build</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="mobile-menu-overlay"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="hero-background animated-gradient">
+        <!-- Floating blobs for visual interest -->
+        <div class="blob" style="top: 10%; left: 10%; width: 300px; height: 300px; background: var(--color-primary);"></div>
+        <div class="blob" style="top: 60%; right: 10%; width: 400px; height: 400px; background: var(--color-secondary);"></div>
+        <div class="blob" style="bottom: 10%; left: 50%; width: 350px; height: 350px; background: var(--color-accent-cyan);"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title scroll-reveal fade-up">
+            We Build <span class="text-gradient text-gradient-animated">Flutter Apps</span><br>
+            and Websites That Scale
+          </h1>
+
+          <p class="hero-subtitle scroll-reveal fade-up">
+            Expert mobile and web development services that transform your ideas into powerful,
+            scalable applications. From concept to deployment, we've got you covered.
+          </p>
+
+          <div class="hero-cta scroll-reveal fade-up">
+            <a href="lets-build.html" class="btn btn-primary btn-xl">Let's Build Something</a>
+            <a href="projects.html" class="btn btn-secondary btn-xl">View Projects</a>
+          </div>
+
+          <div class="hero-stats scroll-reveal fade-up">
+            <div class="stat-item">
+              <div class="counter" data-target="50" data-suffix="+">0+</div>
+              <div class="stat-label">Projects Delivered</div>
+            </div>
+            <div class="stat-item">
+              <div class="counter" data-target="15" data-suffix="+">0+</div>
+              <div class="stat-label">Technologies</div>
+            </div>
+            <div class="stat-item">
+              <div class="counter" data-target="98" data-suffix="%">0%</div>
+              <div class="stat-label">Client Satisfaction</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section class="what-we-do section" id="services">
+      <div class="container">
+        <div class="section-heading scroll-reveal fade-up">
+          <p class="section-subtitle">What We Do</p>
+          <h2 class="section-title">Full-Stack Development Services</h2>
+          <p class="section-description">
+            We specialize in building cross-platform mobile apps and modern web applications
+            using cutting-edge technologies and best practices.
+          </p>
+        </div>
+
+        <div class="services-grid stagger-children">
+          <!-- Service 1 -->
+          <div class="service-card scroll-reveal fade-up">
+            <div class="service-card-icon">📱</div>
+            <h3 class="service-card-title">Flutter Mobile Apps</h3>
+            <p class="service-card-description">
+              Cross-platform iOS and Android apps built with Flutter. One codebase,
+              native performance, beautiful UI.
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="service-card scroll-reveal fade-up">
+            <div class="service-card-icon">🌐</div>
+            <h3 class="service-card-title">Web Development</h3>
+            <p class="service-card-description">
+              Responsive, fast, and modern websites and web applications using the latest
+              web technologies.
+            </p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="service-card scroll-reveal fade-up">
+            <div class="service-card-icon">🎨</div>
+            <h3 class="service-card-title">UI/UX Design</h3>
+            <p class="service-card-description">
+              User-centered design that combines aesthetics with functionality for
+              exceptional user experiences.
+            </p>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="service-card scroll-reveal fade-up">
+            <div class="service-card-icon">🚀</div>
+            <h3 class="service-card-title">App Deployment</h3>
+            <p class="service-card-description">
+              Complete deployment services for App Store, Play Store, and web hosting
+              platforms like Vercel.
+            </p>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="service-card scroll-reveal fade-up">
+            <div class="service-card-icon">🔧</div>
+            <h3 class="service-card-title">Maintenance & Support</h3>
+            <p class="service-card-description">
+              Ongoing support, updates, and optimization to keep your applications
+              running smoothly.
+            </p>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="service-card scroll-reveal fade-up">
+            <div class="service-card-icon">⚡</div>
+            <h3 class="service-card-title">Performance Optimization</h3>
+            <p class="service-card-description">
+              Speed optimization, code refactoring, and performance tuning for
+              lightning-fast applications.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="featured-projects section">
+      <div class="container">
+        <div class="section-heading scroll-reveal fade-up">
+          <p class="section-subtitle">Our Work</p>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-description">
+            Explore some of our recent projects that showcase our expertise in
+            mobile and web development.
+          </p>
+        </div>
+
+        <div class="projects-grid stagger-children">
+          <!-- Project 1: BuzzMe -->
+          <article class="project-card scroll-reveal fade-up" data-category="mobile">
+            <div class="project-card-image">
+              <img src="../assets/images/projects/buzzme.jpg" alt="BuzzMe app screenshot" loading="lazy">
+              <div class="project-card-overlay">
+                <a href="project-detail.html?project=buzzme" class="btn btn-primary">View Project</a>
+              </div>
+            </div>
+            <div class="project-card-content">
+              <h3 class="project-card-title">BuzzMe</h3>
+              <p class="project-card-description">
+                Social engagement and live-streaming platform built with Flutter, enabling
+                real-time interaction and content sharing.
+              </p>
+              <div class="project-card-tags">
+                <span class="tag tag-primary">Flutter</span>
+                <span class="tag">Firebase</span>
+                <span class="tag">WebRTC</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Laundramat -->
+          <article class="project-card scroll-reveal fade-up" data-category="mobile">
+            <div class="project-card-image">
+              <img src="../assets/images/projects/laundramat.jpg" alt="Laundramat app screenshot" loading="lazy">
+              <div class="project-card-overlay">
+                <a href="project-detail.html?project=laundramat" class="btn btn-primary">View Project</a>
+              </div>
+            </div>
+            <div class="project-card-content">
+              <h3 class="project-card-title">Laundramat</h3>
+              <p class="project-card-description">
+                On-demand laundry service booking and management app with real-time tracking
+                and payment integration.
+              </p>
+              <div class="project-card-tags">
+                <span class="tag tag-primary">Flutter</span>
+                <span class="tag">Maps API</span>
+                <span class="tag">Payment Gateway</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Bhookh Lagi -->
+          <article class="project-card scroll-reveal fade-up" data-category="mobile">
+            <div class="project-card-image">
+              <img src="../assets/images/projects/bhookh-lagi.jpg" alt="Bhookh Lagi app screenshot" loading="lazy">
+              <div class="project-card-overlay">
+                <a href="project-detail.html?project=bhookh-lagi" class="btn btn-primary">View Project</a>
+              </div>
+            </div>
+            <div class="project-card-content">
+              <h3 class="project-card-title">Bhookh Lagi</h3>
+              <p class="project-card-description">
+                Full-featured food ordering and delivery platform with restaurant management,
+                real-time tracking, and seamless checkout.
+              </p>
+              <div class="project-card-tags">
+                <span class="tag tag-primary">Flutter</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Real-time Tracking</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Rapid Estimate & Design -->
+          <article class="project-card scroll-reveal fade-up" data-category="web">
+            <div class="project-card-image">
+              <img src="../assets/images/projects/rapid-estimate.jpg" alt="Rapid Estimate & Design platform screenshot" loading="lazy">
+              <div class="project-card-overlay">
+                <a href="project-detail.html?project=rapid-estimate" class="btn btn-primary">View Project</a>
+              </div>
+            </div>
+            <div class="project-card-content">
+              <h3 class="project-card-title">Rapid Estimate & Design</h3>
+              <p class="project-card-description">
+                UK-based construction estimation web platform built with Flutter Web,
+                deployed on Vercel for global accessibility.
+              </p>
+              <div class="project-card-tags">
+                <span class="tag tag-secondary">Flutter Web</span>
+                <span class="tag">Vercel</span>
+                <span class="tag">UK Market</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="text-center scroll-reveal fade-up">
+          <a href="projects.html" class="btn btn-secondary btn-lg">View All Projects</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us / Stats Section -->
+    <section class="why-choose-us section">
+      <div class="container">
+        <div class="section-heading scroll-reveal fade-up">
+          <p class="section-subtitle">Why Choose Us</p>
+          <h2 class="section-title">Built on Excellence</h2>
+          <p class="section-description">
+            We combine technical expertise with creative problem-solving to deliver
+            exceptional results that exceed expectations.
+          </p>
+        </div>
+
+        <div class="features-grid stagger-children">
+          <div class="card card-glass scroll-reveal fade-up">
+            <div class="feature-icon">⚡</div>
+            <h3>Lightning Fast</h3>
+            <p>Optimized performance with smooth 60fps animations and minimal load times.</p>
+          </div>
+
+          <div class="card card-glass scroll-reveal fade-up">
+            <div class="feature-icon">📱</div>
+            <h3>Cross-Platform</h3>
+            <p>One codebase for iOS, Android, and Web - reducing development time and costs.</p>
+          </div>
+
+          <div class="card card-glass scroll-reveal fade-up">
+            <div class="feature-icon">🎯</div>
+            <h3>Pixel Perfect</h3>
+            <p>Attention to detail with beautiful, responsive designs that look great everywhere.</p>
+          </div>
+
+          <div class="card card-glass scroll-reveal fade-up">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure & Reliable</h3>
+            <p>Built with security best practices and thoroughly tested for reliability.</p>
+          </div>
+
+          <div class="card card-glass scroll-reveal fade-up">
+            <div class="feature-icon">💡</div>
+            <h3>Innovative Solutions</h3>
+            <p>Creative problem-solving with the latest technologies and methodologies.</p>
+          </div>
+
+          <div class="card card-glass scroll-reveal fade-up">
+            <div class="feature-icon">🤝</div>
+            <h3>Client-Focused</h3>
+            <p>Transparent communication, regular updates, and dedicated support throughout.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process / How We Work Section -->
+    <section class="process section">
+      <div class="container">
+        <div class="section-heading scroll-reveal fade-up">
+          <p class="section-subtitle">Our Process</p>
+          <h2 class="section-title">How We Work</h2>
+          <p class="section-description">
+            A streamlined, proven process that takes your project from concept to launch.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <!-- Timeline Line -->
+          <div class="timeline-line"></div>
+
+          <!-- Step 1: Discover -->
+          <div class="timeline-item scroll-reveal fade-right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-number">01</div>
+              <h3 class="timeline-title">Discover</h3>
+              <p class="timeline-description">
+                We start by understanding your vision, goals, and requirements. Through
+                detailed consultations, we identify the best approach for your project.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2: Design -->
+          <div class="timeline-item scroll-reveal fade-left">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-number">02</div>
+              <h3 class="timeline-title">Design</h3>
+              <p class="timeline-description">
+                Our design team creates intuitive, beautiful interfaces with user experience
+                at the forefront. Wireframes, mockups, and prototypes bring ideas to life.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3: Develop -->
+          <div class="timeline-item scroll-reveal fade-right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-number">03</div>
+              <h3 class="timeline-title">Develop</h3>
+              <p class="timeline-description">
+                Clean, maintainable code built with best practices. Regular updates keep you
+                informed as we transform designs into fully functional applications.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4: Deploy -->
+          <div class="timeline-item scroll-reveal fade-left">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-number">04</div>
+              <h3 class="timeline-title">Deploy</h3>
+              <p class="timeline-description">
+                Thorough testing followed by deployment to App Store, Play Store, or web
+                platforms. Post-launch support ensures a smooth transition.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials section">
+      <div class="container">
+        <div class="section-heading scroll-reveal fade-up">
+          <p class="section-subtitle">Testimonials</p>
+          <h2 class="section-title">What Clients Say</h2>
+          <p class="section-description">
+            Don't just take our word for it - hear from our satisfied clients.
+          </p>
+        </div>
+
+        <div class="testimonials-grid stagger-children">
+          <div class="testimonial-card scroll-reveal fade-up">
+            <p class="testimonial-content">
+              "DevZaeem delivered an exceptional Flutter app that exceeded our expectations.
+              The attention to detail and professional approach made the entire process smooth."
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">JD</div>
+              <div class="testimonial-info">
+                <div class="testimonial-name">John Doe</div>
+                <div class="testimonial-role">CEO, TechStart Inc.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card scroll-reveal fade-up">
+            <p class="testimonial-content">
+              "Working with DevZaeem was a game-changer for our business. They built a
+              beautiful, fast web platform that our customers love. Highly recommended!"
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">SM</div>
+              <div class="testimonial-info">
+                <div class="testimonial-name">Sarah Miller</div>
+                <div class="testimonial-role">Founder, DesignHub</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card scroll-reveal fade-up">
+            <p class="testimonial-content">
+              "Professional, responsive, and incredibly skilled. Our mobile app launched on time
+              and has been running flawlessly. The ongoing support is outstanding."
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">RK</div>
+              <div class="testimonial-info">
+                <div class="testimonial-name">Robert Khan</div>
+                <div class="testimonial-role">Product Manager, LogiTech</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section section">
+      <div class="container">
+        <div class="cta-content card card-gradient scroll-reveal scale-in">
+          <h2 class="cta-title">Ready to Build Something Amazing?</h2>
+          <p class="cta-description">
+            Let's turn your vision into reality. Get in touch and let's discuss your next project.
+          </p>
+          <div class="cta-buttons">
+            <a href="lets-build.html" class="btn btn-white btn-xl">Start Your Project</a>
+            <a href="contact.html" class="btn btn-ghost btn-xl">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <!-- Brand Column -->
+        <div class="footer-column footer-brand">
+          <a href="index.html" class="footer-logo">
+            <span class="logo-text text-gradient">DevZaeem</span>
+          </a>
+          <p class="footer-tagline">
+            Building exceptional mobile and web applications that drive business growth.
+          </p>
+          <div class="footer-social">
+            <a href="https://linkedin.com/in/zaeem-akhtar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+            <a href="mailto:zaeemakh117@gmail.com" aria-label="Email">
+              <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-column">
+          <h4 class="footer-heading">Services</h4>
+          <ul class="footer-links">
+            <li><a href="services.html#flutter">Flutter Development</a></li>
+            <li><a href="services.html#web">Web Development</a></li>
+            <li><a href="services.html#uiux">UI/UX Design</a></li>
+            <li><a href="services.html#deployment">App Deployment</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-column">
+          <h4 class="footer-heading">Get In Touch</h4>
+          <ul class="footer-contact">
+            <li>
+              <strong>Email:</strong><br>
+              <a href="mailto:zaeemakh117@gmail.com">zaeemakh117@gmail.com</a>
+            </li>
+            <li>
+              <strong>Location:</strong><br>
+              Pakistan (Remote-Friendly)
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          &copy; <span class="copyright-year">2024</span> DevZaeem. All rights reserved.
+        </p>
+        <p class="footer-credit">
+          Built with passion by <a href="about.html">Zaeem Akhtar</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/utils/lazyLoad.js"></script>
+  <script src="../js/utils/scrollAnimations.js"></script>
+  <script src="../js/utils/validators.js"></script>
+  <script src="../js/components/navbar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/components/modal.js"></script>
+  <script src="../js/components/formHandler.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

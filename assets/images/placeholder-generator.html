@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevZaeem - Placeholder Image Generator</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #0A0F1C;
+      color: #fff;
+      padding: 40px;
+      text-align: center;
+    }
+    h1 { color: #0066FF; margin-bottom: 40px; }
+    .instructions {
+      max-width: 800px;
+      margin: 0 auto 40px;
+      background: #1a1f35;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: left;
+    }
+    .placeholder {
+      display: inline-block;
+      margin: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+    }
+    button {
+      background: linear-gradient(135deg, #0066FF 0%, #7C3AED 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 10px;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(0, 102, 255, 0.4);
+    }
+    .note {
+      background: #252b42;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>DevZaeem Placeholder Image Generator</h1>
+
+  <div class="instructions">
+    <h2>Instructions:</h2>
+    <ol>
+      <li>This page will generate placeholder images for your project portfolio</li>
+      <li>Click "Generate All Images" to create all placeholder images</li>
+      <li>Right-click each image and save to the appropriate folder:
+        <ul>
+          <li><strong>Project images</strong> → assets/images/projects/</li>
+          <li><strong>Hero images</strong> → assets/images/</li>
+        </ul>
+      </li>
+      <li>Replace these with actual project screenshots later</li>
+    </ol>
+  </div>
+
+  <button onclick="generateAllImages()">Generate All Images</button>
+
+  <div id="images"></div>
+
+  <div class="note">
+    <h3>📝 Note:</h3>
+    <p>These are temporary placeholder images. For production:</p>
+    <ul style="text-align: left;">
+      <li>Replace with actual project screenshots</li>
+      <li>Optimize images (use WebP format with JPG fallback)</li>
+      <li>Resize appropriately (max 1920px wide for hero, 800px for project cards)</li>
+      <li>Use tools like TinyPNG or Squoosh for compression</li>
+    </ul>
+  </div>
+
+  <script>
+    const images = [
+      { name: 'buzzme.jpg', width: 800, height: 500, text: 'BuzzMe\nSocial App', color: '#FF6B6B' },
+      { name: 'laundramat.jpg', width: 800, height: 500, text: 'Laundramat\nService App', color: '#4ECDC4' },
+      { name: 'bhookh-lagi.jpg', width: 800, height: 500, text: 'Bhookh Lagi\nFood Delivery', color: '#FFD93D' },
+      { name: 'rapid-estimate.jpg', width: 800, height: 500, text: 'Rapid Estimate\nWeb Platform', color: '#6BCF7F' },
+      { name: 'captain-truck.jpg', width: 800, height: 500, text: 'The Captain Truck\nLogistics App', color: '#95E1D3' },
+      { name: 'hero-bg.jpg', width: 1920, height: 1080, text: 'DevZaeem\nPortfolio', color: '#7C3AED' }
+    ];
+
+    function generateImage(imageConfig) {
+      const canvas = document.createElement('canvas');
+      canvas.width = imageConfig.width;
+      canvas.height = imageConfig.height;
+      const ctx = canvas.getContext('2d');
+
+      // Gradient background
+      const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      gradient.addColorStop(0, imageConfig.color);
+      gradient.addColorStop(1, '#0A0F1C');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Add pattern
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < canvas.width; i += 50) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i, canvas.height);
+        ctx.stroke();
+      }
+      for (let i = 0; i < canvas.height; i += 50) {
+        ctx.beginPath();
+        ctx.moveTo(0, i);
+        ctx.lineTo(canvas.width, i);
+        ctx.stroke();
+      }
+
+      // Add text
+      ctx.fillStyle = 'white';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const lines = imageConfig.text.split('\n');
+      const fontSize = imageConfig.width > 1000 ? 80 : 48;
+      ctx.font = `bold ${fontSize}px Arial`;
+
+      lines.forEach((line, index) => {
+        const y = canvas.height / 2 + (index - (lines.length - 1) / 2) * fontSize * 1.2;
+        ctx.fillText(line, canvas.width / 2, y);
+      });
+
+      // Add watermark
+      ctx.font = '20px Arial';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+      ctx.fillText('DevZaeem Placeholder', canvas.width / 2, canvas.height - 30);
+
+      return canvas;
+    }
+
+    function generateAllImages() {
+      const container = document.getElementById('images');
+      container.innerHTML = '';
+
+      images.forEach(imageConfig => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'placeholder';
+
+        const title = document.createElement('h3');
+        title.textContent = imageConfig.name;
+        title.style.marginBottom = '10px';
+
+        const canvas = generateImage(imageConfig);
+
+        const downloadBtn = document.createElement('button');
+        downloadBtn.textContent = `Download ${imageConfig.name}`;
+        downloadBtn.onclick = () => {
+          const link = document.createElement('a');
+          link.download = imageConfig.name;
+          link.href = canvas.toDataURL('image/jpeg', 0.9);
+          link.click();
+        };
+
+        wrapper.appendChild(title);
+        wrapper.appendChild(canvas);
+        wrapper.appendChild(downloadBtn);
+        container.appendChild(wrapper);
+      });
+    }
+
+    // Auto-generate on load
+    window.onload = generateAllImages;
+  </script>
+</body>
+</html>

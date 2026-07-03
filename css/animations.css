@@ -1,0 +1,534 @@
+/*
+ * Animations - DevZaeem Portfolio
+ * Smooth, performant animations using transform/opacity only
+ */
+
+/* ===== SCROLL REVEAL ANIMATIONS ===== */
+
+/* Base state for scroll-reveal elements */
+.scroll-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity var(--transition-speed-slow) var(--transition-ease),
+              transform var(--transition-speed-slow) var(--transition-ease);
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+}
+
+/* Fade in */
+.fade-in {
+  opacity: 0;
+}
+
+.fade-in.revealed {
+  opacity: 1;
+}
+
+/* Fade up */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.fade-up.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fade down */
+.fade-down {
+  opacity: 0;
+  transform: translateY(-40px);
+}
+
+.fade-down.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fade left */
+.fade-left {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.fade-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Fade right */
+.fade-right {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.fade-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Scale in */
+.scale-in {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.scale-in.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Staggered animations - add delays for child elements */
+.stagger-children > * {
+  transition-delay: 0ms;
+}
+
+.stagger-children > *:nth-child(1) { transition-delay: 0ms; }
+.stagger-children > *:nth-child(2) { transition-delay: 100ms; }
+.stagger-children > *:nth-child(3) { transition-delay: 200ms; }
+.stagger-children > *:nth-child(4) { transition-delay: 300ms; }
+.stagger-children > *:nth-child(5) { transition-delay: 400ms; }
+.stagger-children > *:nth-child(6) { transition-delay: 500ms; }
+.stagger-children > *:nth-child(7) { transition-delay: 600ms; }
+.stagger-children > *:nth-child(8) { transition-delay: 700ms; }
+
+/* ===== HERO ANIMATIONS ===== */
+
+/* Animated gradient background */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-gradient {
+  background: linear-gradient(
+    -45deg,
+    var(--color-primary),
+    var(--color-secondary),
+    var(--color-accent-cyan),
+    var(--color-accent-purple)
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+/* Floating blobs */
+@keyframes blob-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.7;
+  animation: blob-float 20s ease-in-out infinite;
+}
+
+.blob:nth-child(2) {
+  animation-delay: -5s;
+  animation-duration: 25s;
+}
+
+.blob:nth-child(3) {
+  animation-delay: -10s;
+  animation-duration: 30s;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ===== COUNTER ANIMATIONS ===== */
+
+/* Animated counter - JS will handle the number increment */
+.counter {
+  display: inline-block;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-3xl);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== LOADING ANIMATIONS ===== */
+
+/* Spinner */
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spinner 0.6s linear infinite;
+}
+
+/* Dots loading */
+@keyframes dots-bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.dots-loading {
+  display: inline-flex;
+  gap: var(--spacing-2);
+}
+
+.dots-loading span {
+  width: 8px;
+  height: 8px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  animation: dots-bounce 1.4s infinite ease-in-out both;
+}
+
+.dots-loading span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.dots-loading span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+/* Progress bar */
+@keyframes progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--color-gray-800);
+  border-radius: var(--border-radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: var(--border-radius-full);
+  transition: width var(--transition-speed-base) var(--transition-ease);
+}
+
+.progress-bar-indeterminate .progress-bar-fill {
+  width: 25%;
+  animation: progress-indeterminate 1.5s ease-in-out infinite;
+}
+
+/* ===== HOVER EFFECTS ===== */
+
+/* Glow on hover */
+.hover-glow {
+  transition: all var(--transition-speed-base) var(--transition-ease);
+}
+
+.hover-glow:hover {
+  box-shadow: var(--shadow-glow-hover);
+}
+
+/* Lift on hover */
+.hover-lift {
+  transition: transform var(--transition-speed-base) var(--transition-ease);
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+}
+
+/* Scale on hover */
+.hover-scale {
+  transition: transform var(--transition-speed-base) var(--transition-ease);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Rotate on hover */
+.hover-rotate {
+  transition: transform var(--transition-speed-base) var(--transition-ease);
+}
+
+.hover-rotate:hover {
+  transform: rotate(5deg);
+}
+
+/* ===== PAGE TRANSITIONS ===== */
+
+/* Page fade in on load */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-transition {
+  animation: page-fade-in 0.5s ease-out;
+}
+
+/* ===== TIMELINE ANIMATION ===== */
+
+/* Vertical timeline connector */
+@keyframes timeline-draw {
+  from {
+    height: 0;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+.timeline-line {
+  position: absolute;
+  width: 2px;
+  background: var(--gradient-primary);
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  height: 0;
+}
+
+.timeline-line.animated {
+  animation: timeline-draw 1s ease-out forwards;
+}
+
+/* Timeline dot pulse */
+@keyframes timeline-dot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 102, 255, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 102, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 102, 255, 0);
+  }
+}
+
+.timeline-dot {
+  width: 16px;
+  height: 16px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  border: 3px solid var(--bg-primary);
+  animation: timeline-dot-pulse 2s infinite;
+}
+
+/* ===== TEXT ANIMATIONS ===== */
+
+/* Gradient text shimmer */
+@keyframes text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% auto;
+}
+
+.text-gradient-animated {
+  animation: text-shimmer 3s linear infinite;
+}
+
+/* Typewriter effect - JS will handle the actual text reveal */
+.typewriter {
+  overflow: hidden;
+  border-right: 3px solid var(--color-primary);
+  white-space: nowrap;
+  animation: typewriter-blink 0.75s step-end infinite;
+}
+
+@keyframes typewriter-blink {
+  from, to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: var(--color-primary);
+  }
+}
+
+/* ===== PARALLAX ===== */
+
+.parallax {
+  will-change: transform;
+}
+
+/* Parallax is handled via JS for smooth performance */
+
+/* ===== FILTER ANIMATIONS ===== */
+
+/* Filter button active state */
+.filter-btn {
+  position: relative;
+  transition: all var(--transition-speed-base) var(--transition-ease);
+}
+
+.filter-btn::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 100%;
+  height: 2px;
+  background: var(--gradient-primary);
+  transition: transform var(--transition-speed-base) var(--transition-ease);
+}
+
+.filter-btn.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* ===== INFINITE SCROLL LOGO CAROUSEL ===== */
+
+@keyframes scroll-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.infinite-scroll {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+}
+
+.infinite-scroll-track {
+  display: flex;
+  animation: scroll-left 20s linear infinite;
+  will-change: transform;
+}
+
+.infinite-scroll:hover .infinite-scroll-track {
+  animation-play-state: paused;
+}
+
+/* ===== CURSOR FOLLOW EFFECT ===== */
+
+.cursor-follower {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease-out, opacity 0.15s ease;
+  opacity: 0.6;
+  filter: blur(8px);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+/* Hide cursor follower on touch devices */
+@media (hover: none) {
+  .cursor-follower {
+    display: none;
+  }
+}
+
+/* ===== RIPPLE EFFECT ===== */
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(0);
+  animation: ripple 0.6s ease-out;
+  pointer-events: none;
+}
+
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+
+/* Add will-change to elements that will animate */
+.will-animate {
+  will-change: transform, opacity;
+}
+
+/* Remove will-change after animation completes to free resources */
+.animation-complete {
+  will-change: auto;
+}
+
+/* Force GPU acceleration */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
